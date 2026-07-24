@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advait's Birthday Party</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Fredoka:wdth,wght@75..125,300..700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-page:#0b0b0b;
+    --bg-card:#171716;
+    --card-border:rgba(245,243,238,0.10);
+    --text:#f4f2ec;
+    --muted:rgba(244,242,236,0.52);
+    --line:rgba(244,242,236,0.14);
+    --line-strong:rgba(244,242,236,0.32);
+  }
+
+  *{box-sizing:border-box;}
+
+  html,body{
+    margin:0;
+    padding:0;
+    background:var(--bg-page);
+    color:var(--text);
+    font-family:'Fredoka',sans-serif;
+    min-height:100vh;
+  }
+
+  body{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:6vw 5vw;
+  }
+
+  .card{
+    position:relative;
+    width:100%;
+    max-width:880px;
+    background:var(--bg-card);
+    border:1px solid var(--card-border);
+    border-radius:22px;
+    padding:52px 56px;
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    align-items:center;
+    gap:24px;
+    overflow:hidden;
+    box-shadow:0 40px 80px -30px rgba(0,0,0,0.6);
+  }
+
+  /* ---------- content column ---------- */
+  .content{
+    position:relative;
+    z-index:1;
+  }
+
+  .eyebrow{
+    margin:0 0 10px;
+    font-size:25px;
+    color:var(--muted);
+    font-stretch: 118%;
+  }
+
+  .headline{
+    margin:0 0 34px;
+    font-family:'Fredoka',sans-serif;
+    font-size:clamp(36px, 5.5vw, 56px);
+    line-height:1.08;
+    letter-spacing:-0.01em;
+    text-transform:uppercase;
+    font-weight: 376;
+    font-stretch: 125%;
+  }
+
+  .headline span{
+    display:block;
+  }
+
+  .details{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:28px;
+    border-top:1px solid var(--line);
+    padding-top:24px;
+  }
+
+  .detail .label{
+    display:block;
+    font-size:20px;
+    color:var(--muted);
+    margin-bottom:10px;
+    font-stretch: 125%;
+  }
+
+  .detail p{
+    margin:0;
+    font-size:16px;
+    line-height:1.5;
+    color:var(--text);
+    font-stretch: 125%;
+  }
+
+  .detail .note{
+    margin-top:10px;
+    color:var(--muted);
+    font-size:13px;
+    font-stretch: 125%;
+  }
+
+  .map-link{
+    margin-top:12px;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size:13px;
+    color:var(--muted);
+    font-stretch: 125%;
+    text-decoration:none;
+    border-bottom:1px solid var(--muted);
+    padding-bottom:2px;
+    transition:color .25s ease, border-color .25s ease, gap .25s ease;
+  }
+
+  .map-link svg{
+    width:13px;
+    height:13px;
+    flex-shrink:0;
+    transition:transform .3s ease;
+  }
+
+  .map-link:hover{
+    color:#fff;
+    border-color:#fff;
+    gap:9px;
+  }
+
+  .map-link:hover svg{
+    transform:translateY(-2px);
+  }
+
+  /* ---------- illustration column ---------- */
+  .illustration{
+    position:relative;
+    z-index:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .illustration svg{
+    width:100%;
+    max-width:260px;
+    height:auto;
+    overflow:visible;
+  }
+
+  .balloon{
+    transform-origin:center bottom;
+  }
+
+  .flame{
+    transform-origin:center bottom;
+  }
+
+  /* ---------- entrance animation ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(16px);
+    animation:fadeUp .7s cubic-bezier(.22,.9,.32,1) forwards;
+  }
+  .eyebrow{animation-delay:.05s;}
+  .headline span:nth-child(1){animation-delay:.15s;}
+  .headline span:nth-child(2){animation-delay:.24s;}
+  .headline span:nth-child(3){animation-delay:.33s;}
+  .details{animation-delay:.48s;}
+  .illustration{animation-delay:.15s;}
+
+  @keyframes fadeUp{
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  /* balloon float, staggered */
+  .balloon-1{animation:floatY 4.8s ease-in-out .2s infinite;}
+  .balloon-2{animation:floatY 5.6s ease-in-out .8s infinite;}
+  .balloon-3{animation:floatY 4.2s ease-in-out 0s infinite;}
+
+  @keyframes floatY{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-7px);}
+  }
+
+  .flame{
+    animation:flicker 1.6s ease-in-out infinite;
+  }
+  @keyframes flicker{
+    0%,100%{transform:scaleY(1) scaleX(1); opacity:1;}
+    45%{transform:scaleY(1.12) scaleX(0.94); opacity:.9;}
+    70%{transform:scaleY(0.92) scaleX(1.05); opacity:1;}
+  }
+
+  /* ---------- responsive: stacked / portrait ---------- */
+  @media (max-width:700px){
+    .card{
+      grid-template-columns:1fr;
+      padding:40px 30px 36px;
+      gap:6px;
+    }
+    .illustration{
+      order:1;
+      margin-bottom:6px;
+    }
+    .illustration svg{
+      max-width:200px;
+    }
+    .content{order:2;}
+    .headline{margin-bottom:26px; font-size:clamp(42px, 8vw, 64px);}
+    .details{
+      grid-template-columns:1fr 1fr;
+    }
+  }
+
+  @media (max-width:420px){
+    .details{
+      grid-template-columns:1fr;
+      gap:22px;
+    }
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .reveal{animation:none; opacity:1; transform:none;}
+    .balloon-1,.balloon-2,.balloon-3,.flame{animation:none;}
+  }
+
+  /* ---------- outlined text ---------- */
+  .outlined-text{
+    margin-top:40px;
+    font-family:'Archivo Black',sans-serif;
+    font-size:clamp(32px, 6vw, 48px);
+    color:transparent;
+    -webkit-text-stroke:1.5px var(--muted);
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    opacity: 25%;
+  }
+</style>
+</head>
+<body>
+
+  <div class="card">
+
+    <div class="content">
+      <p class="eyebrow reveal">You are invited to</p>
+      <h1 class="headline">
+        <span class="reveal">Advait's</span>
+        <span class="reveal">Birthday</span>
+        <span class="reveal">Party</span>
+      </h1>
+
+      <div class="details reveal">
+        <div class="detail">
+          <span class="label">VENUE</span>
+          <p>1004, The Status,<br>Opp. CCM</p>
+          <a class="map-link" href="https://maps.app.goo.gl/PKTiV4m1GGUPzD5C8" target="_blank" rel="noopener">
+           
+<svg width="3" height="3" viewBox="0 0 3 3" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M2.15002 1.26114V1.9278C2.15002 1.98674 2.12661 2.04326 2.08494 2.08494C2.04326 2.12661 1.98674 2.15002 1.9278 2.15002H0.372247C0.31331 2.15002 0.256787 2.12661 0.215112 2.08494C0.173437 2.04326 0.150024 1.98674 0.150024 1.9278V0.372247C0.150024 0.31331 0.173437 0.256787 0.215112 0.215112C0.256787 0.173437 0.31331 0.150024 0.372247 0.150024H1.03891" stroke="white" stroke-opacity="0.61" stroke-width="0.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2.15002 0.150024L1.15002 1.15002" stroke="currentColor" stroke-width="0.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1.4834 0.150024H2.15007V0.816691" stroke="currentColor" stroke-width="0.3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+            Google Maps
+          </a>
+        </div>
+        <div class="detail">
+          <span class="label">TIMING</span>
+          <p>Sat, 25-07-26<br>5:00-7:30 PM</p>
+          <p class="note">BTW, my actual<br>birthday is on 26th</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="illustration reveal">
+      <svg width="74" height="78" viewBox="0 0 74 78" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path class="balloon-1" d="M8.15002 59.5166V60.7916C8.15002 61.4679 8.41868 62.1165 8.8969 62.5947C9.37512 63.0729 10.0237 63.3416 10.7 63.3416H11.975C12.6513 63.3416 13.2999 63.6103 13.7781 64.0885C14.2564 64.5667 14.525 65.2153 14.525 65.8916V67.1666" stroke="white" stroke-opacity="0.96" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="balloon-1" d="M8.15002 46.7666C8.82633 46.7666 9.47493 47.0353 9.95315 47.5135C10.4314 47.9917 10.7 48.6403 10.7 49.3166" stroke="white" stroke-opacity="0.96" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="balloon-1" d="M8.15 59.5166C11.3375 59.5166 15.8 54.4166 15.8 49.3166C15.8 47.2877 14.994 45.3419 13.5594 43.9073C12.1247 42.4726 10.1789 41.6666 8.15 41.6666C6.12109 41.6666 4.17529 42.4726 2.74063 43.9073C1.30598 45.3419 0.5 47.2877 0.5 49.3166C0.5 54.4166 4.9625 59.5166 8.15 59.5166Z" stroke="white" stroke-opacity="0.96" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="balloon-2" d="M29.5 26.1666V28C29.5 28.9724 29.8863 29.9051 30.5739 30.5927C31.2616 31.2803 32.1942 31.6666 33.1667 31.6666H35C35.9725 31.6666 36.9051 32.0529 37.5927 32.7406C38.2803 33.4282 38.6667 34.3608 38.6667 35.3333V37.1666" stroke="white" stroke-opacity="0.96" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="balloon-2" d="M29.5 7.83325C30.4725 7.83325 31.4051 8.21956 32.0927 8.90719C32.7804 9.59483 33.1667 10.5275 33.1667 11.4999" stroke="white" stroke-opacity="0.96" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="balloon-2" d="M29.5 26.1667C34.0833 26.1667 40.5 18.8333 40.5 11.5C40.5 8.58262 39.3411 5.78473 37.2782 3.72183C35.2153 1.65893 32.4174 0.5 29.5 0.5C26.5826 0.5 23.7847 1.65893 21.7218 3.72183C19.6589 5.78473 18.5 8.58262 18.5 11.5C18.5 18.8333 24.9167 26.1667 29.5 26.1667Z" stroke="white" stroke-opacity="0.96" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M53.3333 76.5417V60.2083C53.3333 59.1254 52.9031 58.0868 52.1373 57.321C51.3715 56.5552 50.3329 56.125 49.25 56.125H24.75C23.667 56.125 22.6284 56.5552 21.8626 57.321C21.0968 58.0868 20.6666 59.1254 20.6666 60.2083V76.5417" stroke="white" stroke-opacity="0.96" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.6666 66.3333C20.6666 66.3333 21.6875 64.2916 24.75 64.2916C27.8125 64.2916 29.8541 68.375 32.9166 68.375C35.9791 68.375 38.0208 64.2916 41.0833 64.2916C44.1458 64.2916 46.1875 68.375 49.25 68.375C52.3125 68.375 53.3333 66.3333 53.3333 66.3333" stroke="white" stroke-opacity="0.96" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.5834 76.5416H57.4167" stroke="white" stroke-opacity="0.96" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M26.7916 50V56.125" stroke="white" stroke-opacity="0.96" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M37 50V56.125" stroke="white" stroke-opacity="0.96" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M47.2084 50V56.125" stroke="white" stroke-opacity="0.96" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M26.7916 41.8333H26.8116" stroke="white" stroke-opacity="0.96" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M37 41.8333H37.02" stroke="white" stroke-opacity="0.96" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M47.2084 41.8333H47.2284" stroke="white" stroke-opacity="0.96" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="balloon-3" d="M63.25 44.4166V46.0416C63.25 46.9036 62.9076 47.7302 62.2981 48.3397C61.6886 48.9492 60.862 49.2916 60 49.2916H58.375C57.513 49.2916 56.6864 49.634 56.0769 50.2435C55.4674 50.853 55.125 51.6797 55.125 52.5416V54.1666" stroke="white" stroke-opacity="0.96" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="balloon-3" d="M63.25 28.1666C62.388 28.1666 61.5614 28.509 60.9519 29.1185C60.3424 29.728 60 30.5547 60 31.4166" stroke="white" stroke-opacity="0.96" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="balloon-3" d="M63.25 44.4166C59.1875 44.4166 53.5 37.9166 53.5 31.4166C53.5 28.8308 54.5272 26.3508 56.3557 24.5223C58.1842 22.6939 60.6641 21.6666 63.25 21.6666C65.8359 21.6666 68.3158 22.6939 70.1443 24.5223C71.9728 26.3508 73 28.8308 73 31.4166C73 37.9166 67.3125 44.4166 63.25 44.4166Z" stroke="white" stroke-opacity="0.96" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+    </div>
+
+  </div>
+
+  <p class="outlined-text">PLEASE COME!!!</p>
+
+</body>
+</html>
